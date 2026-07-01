@@ -1,0 +1,251 @@
+{
+  "name": "Particle Typography",
+  "slug": "particle-typography",
+  "version": 1,
+  "description": "A dusty 3D volume of tiny floating characters \u2014 abstract micro-typography drifting in depth. The pointer pulls characters into rings and streams, and where the cursor dwells the dust briefly organises itself into a real word before scattering back into the haze.",
+  "dependencies": [
+    "three"
+  ],
+  "authorName": "@ybouane",
+  "authorUrl": "https://x.com/ybouane",
+  "tags": [
+    "particles",
+    "typography",
+    "dust",
+    "three",
+    "depth",
+    "premium",
+    "pointer",
+    "instanced",
+    "atmosphere",
+    "interactive"
+  ],
+  "category": "Premium",
+  "featured": true,
+  "dateCreated": 1781913600000,
+  "poster": "/images/heroes/particle-typography.png",
+  "install": {
+    "package": "@crazygl/hero-particle-typography"
+  },
+  "config": {
+    "managedWidth": true,
+    "innerWidth": 1180,
+    "managedHeight": true,
+    "defaultHeight": 760,
+    "styleInheritance": "none",
+    "usesCanvas": true,
+    "usesWebGL": true,
+    "usesThree": true,
+    "pointerTracking": true,
+    "resizeTracking": true,
+    "scrollTracking": false,
+    "supportsImages": false,
+    "supportsTransparency": true,
+    "interactive": true,
+    "supportsFontCustomization": true,
+    "interactivityModes": [
+      "pointer",
+      "none"
+    ],
+    "interactivity": "pointer"
+  },
+  "customizer": {
+    "sections": [
+      {
+        "label": "Content",
+        "fields": [
+          {
+            "id": "contentType",
+            "label": "Content Type",
+            "type": "select",
+            "default": "heading",
+            "options": [
+              {
+                "label": "Heading",
+                "value": "heading"
+              },
+              {
+                "label": "Two Columns",
+                "value": "two-columns"
+              },
+              {
+                "label": "Custom",
+                "value": "custom"
+              }
+            ]
+          },
+          {
+            "id": "heading",
+            "label": "Heading",
+            "type": "text",
+            "default": "Words in the dust.",
+            "showWhen": {
+              "contentType": "heading"
+            }
+          },
+          {
+            "id": "subheading",
+            "label": "Subheading",
+            "type": "textarea",
+            "default": "Thousands of tiny characters drift in depth like dust. Move your cursor \u2014 they gather into rings, and where you dwell they briefly spell a word before scattering.",
+            "showWhen": {
+              "contentType": "heading"
+            }
+          },
+          {
+            "id": "column1",
+            "label": "Column 1",
+            "type": "node",
+            "default": "<h2>Micro-typography</h2><p>The background is built from real glyphs \u2014 thousands of single characters floating in a dusty 3D volume, fading with depth.</p>",
+            "showWhen": {
+              "contentType": "two-columns"
+            }
+          },
+          {
+            "id": "column2",
+            "label": "Column 2",
+            "type": "node",
+            "default": "<h2>Words form near you</h2><p>Hover a region and the nearby dust organises into a word, then releases and scatters back into the haze.</p>",
+            "showWhen": {
+              "contentType": "two-columns"
+            }
+          },
+          {
+            "id": "content",
+            "label": "Content",
+            "type": "node",
+            "default": "<h1>Words in the dust.</h1>",
+            "showWhen": {
+              "contentType": "custom"
+            }
+          }
+        ]
+      },
+      {
+        "label": "Particles",
+        "fields": [
+          {
+            "id": "count",
+            "label": "Character count",
+            "type": "slider",
+            "default": 2200,
+            "min": 1500,
+            "max": 8000,
+            "step": 100,
+            "description": "How many individual characters drift in the volume. Higher reads as a denser, finer haze; the word-reveal also gets cleaner with more particles."
+          },
+          {
+            "id": "charset",
+            "label": "Character set",
+            "type": "text",
+            "default": "ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789",
+            "description": "The pool of glyphs the idle dust is drawn from. Letters + digits read as code/typography; add punctuation or swap to katakana for a different texture."
+          },
+          {
+            "id": "glyphColor",
+            "label": "Glyph colour",
+            "type": "color",
+            "default": "#e6e8ef",
+            "description": "Colour of the characters. Pale on a dark backdrop is the premium default; invert both for a light-mode editorial feel."
+          },
+          {
+            "id": "backgroundColor",
+            "label": "Background colour",
+            "type": "color",
+            "default": "#07080d",
+            "description": "Deep backdrop the dust floats over. Near-black makes the depth fog read; raise toward navy for a softer tone.",
+            "showWhen": {
+              "transparent": false
+            }
+          },
+          {
+            "id": "glyphSize",
+            "label": "Glyph size",
+            "type": "slider",
+            "default": 1.1,
+            "min": 0.5,
+            "max": 3,
+            "step": 0.05,
+            "description": "Base on-screen size of each character. Small (\u22480.7) reads as fine dust; large (\u22482) reads as bold drifting letters."
+          }
+        ]
+      },
+      {
+        "label": "Drift",
+        "fields": [
+          {
+            "id": "driftSpeed",
+            "label": "Drift speed",
+            "type": "slider",
+            "default": 0.4,
+            "min": 0,
+            "max": 2,
+            "step": 0.02,
+            "description": "How fast the curl-noise drift moves the dust. 0 freezes the field; 0.4 is a calm ambient float; 2 is an active swirl."
+          },
+          {
+            "id": "depthFog",
+            "label": "Depth fog",
+            "type": "slider",
+            "default": 1,
+            "min": 0,
+            "max": 2,
+            "step": 0.02,
+            "description": "Strength of the atmospheric fade with depth. Higher sinks far characters deeper into the backdrop for a richer sense of volume."
+          }
+        ]
+      },
+      {
+        "label": "Reveal",
+        "fields": [
+          {
+            "id": "revealWords",
+            "label": "Reveal words",
+            "type": "text",
+            "default": "CREATE,DESIGN,BUILD,IMAGINE",
+            "description": "Comma-separated words the dust briefly forms where the pointer dwells (and on an idle timer). Keep them short \u2014 long words spread thin across the field."
+          },
+          {
+            "id": "revealRadius",
+            "label": "Reveal radius",
+            "type": "slider",
+            "default": 0.8,
+            "min": 0.1,
+            "max": 0.8,
+            "step": 0.01,
+            "description": "How large an area around the pointer gets pulled into a word / ring. Small = a tight cluster; large = a sweeping gather."
+          },
+          {
+            "id": "revealStrength",
+            "label": "Reveal strength",
+            "type": "slider",
+            "default": 0.12,
+            "min": 0,
+            "max": 2,
+            "step": 0.02,
+            "description": "How strongly characters snap toward the word target. 0 disables the reveal (rings only); 2 forms crisp words almost instantly."
+          },
+          {
+            "id": "ringMode",
+            "label": "Ring mode",
+            "type": "toggle",
+            "default": true,
+            "description": "When on, the pointer also rotates nearby characters into a swirling ring (a vortex stream). Off keeps the pull purely radial."
+          }
+        ]
+      },
+      {
+        "label": "Backdrop",
+        "fields": [
+          {
+            "id": "transparent",
+            "label": "Transparent background",
+            "type": "toggle",
+            "default": false,
+            "description": "Drop the dark backdrop so the dust composes over whatever sits behind the hero on your page."
+          }
+        ]
+      }
+    ]
+  }
+}

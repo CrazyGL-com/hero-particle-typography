@@ -1,0 +1,22 @@
+import * as React from 'react';
+export type ParticleStageProps = {
+    count: number;
+    charset: string;
+    glyphColor: string;
+    backgroundColor: string;
+    glyphSize: number;
+    driftSpeed: number;
+    depthFog: number;
+    revealWords: string;
+    revealRadius: number;
+    revealStrength: number;
+    ringMode: boolean;
+    transparent: boolean;
+    pointerX: number;
+    pointerY: number;
+    inputActive: boolean;
+    isStatic: boolean;
+    reducedMotion: boolean;
+    rootRef: React.RefObject<HTMLElement>;
+};
+export default function ParticleStage(props: ParticleStageProps): import("react/jsx-runtime").JSX.Element;

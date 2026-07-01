@@ -1,0 +1,62 @@
+crazygl-hero[data-crazygl="particle-typography"] {
+	crazygl-stage {
+		position: absolute;
+		inset: 0;
+		z-index: 0;
+		overflow: hidden;
+
+		canvas.crazygl-ptype-canvas {
+			display: block;
+			position: absolute;
+			inset: 0;
+			width: 100%;
+			height: 100%;
+		}
+	}
+
+	/* Content sits above the dust. The copy lives on the left so the
+	   word-reveal (which is anchored toward the pointer / frame edges,
+	   never dead-centre) never collides with the headline. */
+	crazygl-content {
+		position: absolute;
+		inset: 0;
+		z-index: 2;
+		display: flex;
+		align-items: center;
+		pointer-events: none;
+		padding-inline: clamp(1.25rem, 4vw, 4rem);
+
+		.crazygl-ptype-copy {
+			max-width: min(560px, 54vw);
+			color: rgba(255, 255, 255, 0.96);
+			text-shadow:
+				0 1px 0 rgba(255, 255, 255, 0.06),
+				0 4px 34px rgba(0, 0, 0, 0.7),
+				0 0 90px rgba(0, 0, 0, 0.6);
+			pointer-events: auto;
+
+			crazygl-heading,
+			h1,
+			h2 {
+				color: #fff;
+				font-weight: 600;
+				letter-spacing: -0.02em;
+				line-height: 1.04;
+				margin: 0 0 0.55em;
+			}
+
+			crazygl-subheading,
+			p {
+				color: rgba(232, 235, 245, 0.74);
+				line-height: 1.55;
+				margin: 0;
+				max-width: 40ch;
+			}
+		}
+	}
+
+	/* Two-column content keeps both columns readable over the dust. */
+	crazygl-content .crazygl-ptype-copy:has(h2 + p):has(> *:nth-child(3)) {
+		max-width: min(880px, 80vw);
+	}
+}

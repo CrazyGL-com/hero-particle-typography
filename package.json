@@ -1,0 +1,68 @@
+{
+	"name": "@crazygl/hero-particle-typography",
+	"version": "0.1.1",
+	"description": "Particle Typography — A dusty 3D volume of tiny floating characters — abstract micro-typography drifting in depth. The pointer pulls characters into rings and streams, and where the cursor dwells the dust briefly… A customizable CrazyGL animated hero section — WebGL, React, drop-in.",
+	"type": "module",
+	"main": "./dist/index.js",
+	"module": "./dist/index.js",
+	"types": "./dist/index.d.ts",
+	"exports": {
+		".": {
+			"types": "./dist/index.d.ts",
+			"import": "./dist/index.js"
+		},
+		"./metadata.json": "./metadata.json",
+		"./style.css": "./style.css"
+	},
+	"files": [
+		"dist",
+		"metadata.json",
+		"style.css",
+		"LICENSE"
+	],
+	"dependencies": {
+		"@crazygl/core": "^0.1.1",
+		"three": "^0.160.0"
+	},
+	"peerDependencies": {
+		"react": ">=18",
+		"react-dom": ">=18"
+	},
+	"license": "Apache-2.0",
+	"author": "ybouane",
+	"homepage": "https://crazygl.com/hero/particle-typography",
+	"repository": {
+		"type": "git",
+		"url": "git+https://github.com/crazygl-com/hero-particle-typography.git"
+	},
+	"publishConfig": {
+		"access": "public"
+	},
+	"keywords": [
+		"particles",
+		"typography",
+		"dust",
+		"three",
+		"depth",
+		"premium",
+		"pointer",
+		"instanced",
+		"atmosphere",
+		"interactive",
+		"particle-typography",
+		"crazygl",
+		"hero",
+		"hero-section",
+		"webgl",
+		"react",
+		"animation",
+		"ui",
+		"landing-page",
+		"frontend",
+		"component",
+		"canvas"
+	],
+	"bugs": {
+		"url": "https://github.com/crazygl-com/hero-particle-typography/issues"
+	}
+}
